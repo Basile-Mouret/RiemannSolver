@@ -18,18 +18,20 @@
 
 // ------------------- headings -------------------
 #set heading(numbering: "1.")
-
 #show heading: it => {
-  if it.level == 1 {v(1em)} else {v(0.5em)}
-  it
-  if it.level == 1 {v(1em)} else {v(0.5em)}
+  if it.level == 1 {
+    counter(math.equation).update(0)
+    v(1em); it; v(1em)
+  } else {
+    v(0.5em); it; v(0.5em)
+  }
 }
+
 // ------------------- equations -------------------
-
-#set math.equation(numbering: "(1.)")
-#set math.equation(supplement: none, numbering: it => {numbering("(1.1)", counter(heading).get().first(), it)})
-
-//#set math.equation(numbering:none)
+#set math.equation(
+  supplement: none,
+  numbering: it => numbering("(1.1)", counter(heading).get().first(), it),
+)
 #show math.equation: set text(font: "New Computer Modern Math")
 
 

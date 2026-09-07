@@ -27,7 +27,7 @@
 
 #smallcaps(text("Basile Mouret", size: 1.2em, weight: "bold"))
 
-#smallcaps(text("August 2025", size: 1.2em))
+#smallcaps(text("August 2026", size: 1.2em))
 
 #v(0.5fr)
 
