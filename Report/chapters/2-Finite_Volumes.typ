@@ -140,7 +140,7 @@ $
 (partial v_i)/(partial t) + lambda_(i) (partial v_i)/(partial x) = 0
 $<linear_decomp>
 
-Where $lambda_(i)$ are the diagonal entries of $D$, i.e. the eigenvalues of $nabla_(bold(u)) F(bold(u))$ and are called the _characteristic speeds_.
+where $lambda_(i)$ are the diagonal entries of $D$, i.e. the eigenvalues of $nabla_(bold(u)) F(bold(u))$ and are called the _characteristic speeds_.
 In the more general nonlinear case, this can't be done as the eigenvalues depend on the state so no such decoupling of the system exists.
 
 === Relation to the classification of second order equations
@@ -161,7 +161,7 @@ $lambda^2 - b/a lambda + c/a = 0$ and it has real roots when $(b^2 - 4 a c) / (a
 The classification of the equations translate in their behavior. Hyperbolic equations are wave like with a finite propagation speed. This isn't the case for parabolic equations whose diffusive behavior affects the whole domain without any speed limit. Finally elliptic problems do not have any real characteristic direction and thus no time like direction.
 
 For example, steady state heat conductivity, modelized by Laplace's equation $- Delta u = 0$ is elliptic and adding a time dependency $u_t - Delta u = 0$ makes it parabolic.
-Linear advection, $u_t + c u_x = 0$ on the other hand is Hyperbolic and so are the equations presented in @submodels.
+Linear advection, $u_t + c u_x = 0$ on the other hand is hyperbolic and so is the equations presented in @submodels.
 Classification becomes more complex when considering the Navier Stokes equations that add a diffusive term.
 
 
@@ -177,7 +177,7 @@ Let us first study the linear scalar advection $u_t + c u_x = 0$ and let us cons
 $
 (dif u)/(dif t) = (partial u)/(partial t) + (dif x)/(dif t) (partial u)/(partial x)
 $
-This is similar to the LHS of the PDE.
+This is similar to the left hand side of the PDE.
 In the case where the curve satisfies $(dif x)/(dif t) = c$ we have $(dif u)/(dif t) = 0$.
 This means that $u(t) = u_0$ is constant along the curve. Similarly to isolines for spatial visualization, the characteristics show us the path of constant values over time.
 From $(dif x)/(dif t) = c$ we obtain $x(t) = c t + x_0$, on the $x-t$ plane these give lines with a slope $1/c$.
@@ -509,7 +509,7 @@ The eigenvalues of the Jacobian are
 $
 lambda_1 = u-a, quad lambda_2 = u " and " lambda_3 = u+a
 $
-which are real and distinct as long as $a!=0$.
+which are real and distinct as long as $a= sqrt(gamma p / rho) !=0$.
 The Euler equation are thus Hyperbolic.
 The associated right eigenvectors are
 $
@@ -603,6 +603,8 @@ $
 ub_i^(n+1) = ub_i^n - (Delta t)/abs(V_i)  sum_(Sigma_k in Sigma) abs(Sigma_k)  T^(-1) hat(F)
 $
 
+with $abs(V_i)$ the cell volume.
+
 // CFL in multi-d ? voir cours chap 3.
 
 === Exact Riemann Solvers
@@ -666,7 +668,7 @@ $
 
 We obtain two independent transport equations for each characteristic variable. One is advected to the right with characteristic speed $c$ and the other is advected to the left with a characteristic speed $-c$.
 
-This gives $v_1(0,t) = v_(1,L)$ and $v_2 = v_(2,R)$ and
+This gives $v_1(0,t) = v_(1,L)$ and $v_2(0,t) = v_(2,R)$ and
 $
 bold(u)(0,t) &= v_(1,L) bold(r)_1 + v_(2,R) bold(r)_2\
 &=(u_L/2 + p_L/(2 rho c)) vec(1, rho c)  + (u_R/2 - p_R/(2 rho c)) vec(1, -rho c)\
@@ -674,7 +676,7 @@ bold(u)(0,t) &= v_(1,L) bold(r)_1 + v_(2,R) bold(r)_2\
 $
 Finally the Godunov flux is
 $
-F(u(0,t)) =1/2 vec((u_L-u_R) rho c + (p_L + p_R)/rho, kappa (u_L+u_R + (p_L - p_R)/(rho c)))
+F(u(0,t)) = 1/2 vec( c(u_L-u_R) + 1/rho (p_L + p_R), kappa (u_L+u_R) + c (p_L - p_R))
 $
 ]
 

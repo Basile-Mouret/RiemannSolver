@@ -12,7 +12,7 @@ For a study of the origin of the instability and possible cures see @dumbser2004
 
 == A curl and divergence preserving method
 
-The Cagire team is currently developing a discontinuous Galerkin method that is curl and divergence preserving through an extended approximation space, see @perrier2025Development.
+The Cagire team is currently developing a discontinuous Galerkin method that is curl or divergence preserving through extended approximation space, see @perrier2025Development.
 Our objective is to see how this method reacts to carbuncle prone cases.
 
 == Test cases
